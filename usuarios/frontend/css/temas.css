@@ -40,6 +40,14 @@
 :root[data-tema]:not([data-tema="padrao"]) .storefront-page :is(.storefront-heading h2, .storefront-heading p, .genre-section-heading h3, .storefront-status:not(.error)) {
   color: var(--bookshop-amarelo-hover);
 }
+:is(.storefront-status, .details-status, .cart-status, .checkout-status).error:not(:empty) {
+  color: #611421;
+  background-color: #fff1ee;
+  border: 1px solid #a74755;
+  border-radius: .5rem;
+  padding: .65rem .85rem;
+  font-weight: 600;
+}
 :root[data-tema]:not([data-tema="padrao"]) .manager-nav {
   --nav-amarelo: var(--bookshop-amarelo);
   --nav-amarelo-realce: var(--bookshop-amarelo-hover);

@@ -75,6 +75,7 @@ function principalValido(dados) {
 }
 
 async function listarEnderecos(req, res) {
+  res.set('Cache-Control', 'private, no-store');
   try {
     const resultado = await db.query(
       `SELECT id_endereco, cep, rua, numero, complemento, bairro, cidade,

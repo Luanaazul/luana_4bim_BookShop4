@@ -1,9 +1,11 @@
 # BookShop 4
 
 **Livraria virtual · Desenvolvimento Web I · 4º bimestre**  
-Luana Cazarin de Almeida · Turma M32 · 2026
+**Luana Cazarin de Almeida** · Turma M32 · 2026
 
 O BookShop 4 simula a compra de livros, da escolha na vitrine até a entrega. O projeto reúne uma área para clientes e um painel para gerenciar o catálogo, o estoque, os pedidos e as campanhas promocionais.
+
+[Funcionalidades](#o-que-o-sistema-faz) · [Arquitetura](#arquitetura) · [Como executar](#como-executar) · [Banco de dados](#banco-de-dados) · [Testes](#testes)
 
 ## O que o sistema faz
 
@@ -15,9 +17,16 @@ O BookShop 4 simula a compra de livros, da escolha na vitrine até a entrega. O 
 
 O servidor confere preços e descontos. A confirmação do pedido atualiza o estoque em uma transação PostgreSQL, e o histórico preserva os valores da compra. Pagamentos e reembolsos são simulados.
 
-## Tecnologias
+## Arquitetura
 
 **HTML, CSS e JavaScript** nas interfaces · **Node.js e Express** no servidor · **PostgreSQL** no banco de dados. O acesso usa sessões com cookies assinados e senhas protegidas com bcrypt.
+
+| Parte | Onde encontrar |
+| --- | --- |
+| Interfaces | [Vitrine](usuarios/frontend/vitrine/index.html), [carrinho](usuarios/frontend/carrinho/carrinho.html), [checkout](usuarios/frontend/finalizar/finalizar.html) e [gerência](gerente/frontend/). |
+| Servidor | O [servidor Express](backend/server.js) registra as [rotas](backend/routes/), que encaminham as requisições aos [controllers](backend/controllers/). |
+| Compra | A [rota de compras](backend/routes/compraRoutes.js) chama o [controller de compras](backend/controllers/compraController.js), que valida a operação e atualiza pedido, pagamento e estoque. |
+| Conexão com o banco | O [módulo de conexão](backend/database.js) lê as variáveis do `.env` e conecta o servidor ao PostgreSQL. |
 
 ## Como executar
 
@@ -40,8 +49,16 @@ O servidor confere preços e descontos. A confirmação do pedido atualiza o est
 | Cliente | `cliente.demo` | `BookShop123!` |
 | Gerente | `gerente.demo` | `BookShop123!` |
 
-## Banco de dados e testes
+## Banco de dados
 
-Consulte o [guia do banco](documentacao/relacoes.md) e o [modelo de 15 tabelas para o DrawSQL](documentacao/bookshop4_drawsql_principal.sql).
+| Arquivo | Para que serve |
+| --- | --- |
+| [SQL de instalação](documentacao/instalar_bookshop4.sql) | Cria as tabelas e carrega dados fictícios em um banco vazio. |
+| [Guia de tabelas e relacionamentos](documentacao/relacoes.md) | Explica o papel das tabelas, as chaves e as cardinalidades, com diagrama. |
+| [Modelo para o DrawSQL](documentacao/bookshop4_drawsql_principal.sql) | Estrutura de 15 tabelas para importar no DrawSQL. |
 
-`npm test` executa os testes automatizados. `npm run check` verifica a sintaxe JavaScript. Para testar a instalação e os fluxos principais em um banco separado, execute `node backend/scripts/validarInstalacao.js` com um usuário PostgreSQL que tenha permissão `CREATEDB`.
+## Testes
+
+- `npm test` executa os [testes automatizados](backend/test/).
+- `npm run check` verifica a [sintaxe JavaScript](backend/scripts/checkSyntax.js).
+- `node backend/scripts/validarInstalacao.js` [valida a instalação](backend/scripts/validarInstalacao.js) em um banco separado. Requer um usuário PostgreSQL com permissão `CREATEDB`.
